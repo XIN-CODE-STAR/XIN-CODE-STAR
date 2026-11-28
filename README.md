@@ -2,9 +2,15 @@
 
 <img src="assets/hero.svg" width="100%" alt="xin — agent runtimes, desktop software, computer vision, embedded systems. 157 commits upstream, rank 2, 114k lines shipped, 20x latency gain." />
 
+<br/>
+
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=900&color=58A6FF&center=true&vCenter=true&width=660&height=36&lines=Agent+runtime+engineering;Tauri+%2F+Rust+%2F+Vue+desktop+apps;Computer+vision+at+millisecond+latency;Embedded+and+embodied+systems" alt="Focus areas" />
 
+<br/>
+
 <img src="https://skillicons.dev/icons?i=rust,go,ts,vue,react,python,java,postgres,redis,docker,linux,git&theme=dark" alt="Stack" />
+
+<br/>
 
 <a href="README.zh-CN.md">简体中文</a>
 
