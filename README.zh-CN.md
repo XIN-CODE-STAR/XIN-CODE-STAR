@@ -1,19 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="xin — Agent 运行时、桌面软件、计算机视觉、嵌入式系统" />
+<img src="assets/hero.svg" width="100%" alt="xin — Agent 运行时、桌面软件、计算机视觉、嵌入式系统。上游提交 157、贡献者排名第 2、交付代码 114k 行、延迟优化 20 倍。" />
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=900&color=58A6FF&center=true&vCenter=true&width=660&height=36&lines=Agent+runtime+engineering;Tauri+%2F+Rust+%2F+Vue+desktop+apps;Computer+vision+at+millisecond+latency;Embedded+and+embodied+systems" alt="Focus areas" />
 
 <img src="https://skillicons.dev/icons?i=rust,go,ts,vue,react,python,java,postgres,redis,docker,linux,git&theme=dark" alt="Stack" />
-
-<table>
-  <tr>
-    <td align="center" width="25%"><h3>157</h3><sub>上游提交</sub></td>
-    <td align="center" width="25%"><h3>#2</h3><sub>贡献者排名</sub></td>
-    <td align="center" width="25%"><h3>114k</h3><sub>交付代码行</sub></td>
-    <td align="center" width="25%"><h3>20×</h3><sub>延迟优化</sub></td>
-  </tr>
-</table>
 
 <a href="README.md">English</a>
 
