@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="xin — agent runtimes, desktop software, computer vision, embedded systems. 157 commits upstream, rank 2, 114k lines shipped, 20x latency gain.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="52%" stop-color="#111a26"/>
+      <stop offset="100%" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#58a6ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#3fb950"/>
+    </linearGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.1" fill="#30363d" opacity="0.55"/>
+    </pattern>
+    <pattern id="grid2" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.1" fill="#58a6ff" opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="440" fill="url(#bg)"/>
+  <rect x="660" y="0" width="540" height="272" fill="url(#grid)"/>
+  <rect x="960" y="0" width="240" height="272" fill="url(#grid2)"/>
+
+  <g opacity="0.42" stroke="#58a6ff" stroke-width="1">
+    <line x1="40" y1="26" x2="40" y2="52"/>
+    <line x1="26" y1="40" x2="54" y2="40"/>
+    <line x1="1158" y1="212" x2="1158" y2="238"/>
+    <line x1="1144" y1="226" x2="1172" y2="226"/>
+  </g>
+
+  <g>
+    <rect x="812" y="92"  width="312" height="5" rx="2.5" fill="url(#rule)"/>
+    <rect x="812" y="114" width="274" height="5" rx="2.5" fill="url(#rule)" opacity="0.86"/>
+    <rect x="812" y="136" width="236" height="5" rx="2.5" fill="url(#rule)" opacity="0.72"/>
+    <rect x="812" y="158" width="198" height="5" rx="2.5" fill="url(#rule)" opacity="0.58"/>
+    <rect x="812" y="180" width="160" height="5" rx="2.5" fill="url(#rule)" opacity="0.44"/>
+    <rect x="812" y="202" width="122" height="5" rx="2.5" fill="url(#rule)" opacity="0.3"/>
+  </g>
+
+  <text x="72" y="152" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#e6edf3" letter-spacing="-3">xin</text>
+
+  <text x="76" y="198" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#8b949e" letter-spacing="0.2">Agent runtimes · Desktop software · Vision · Embedded systems</text>
+
+  <rect x="76" y="218" width="104" height="4" rx="2" fill="url(#accent)"/>
+
+  <text x="812" y="70" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#6e7681" letter-spacing="2.4">SIX LAYERS · ONE STACK</text>
+
+  <line x1="0" y1="272" x2="1200" y2="272" stroke="#21262d" stroke-width="1"/>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="150" y="352" text-anchor="middle" font-size="46" font-weight="700" fill="#e6edf3">157</text>
+    <text x="150" y="382" text-anchor="middle" font-size="13" fill="#7d8590" letter-spacing="0.6">COMMITS UPSTREAM</text>
+
+    <text x="450" y="352" text-anchor="middle" font-size="46" font-weight="700" fill="#58a6ff">#2</text>
+    <text x="450" y="382" text-anchor="middle" font-size="13" fill="#7d8590" letter-spacing="0.6">CONTRIBUTOR RANK</text>
+
+    <text x="750" y="352" text-anchor="middle" font-size="46" font-weight="700" fill="#e6edf3">114k</text>
+    <text x="750" y="382" text-anchor="middle" font-size="13" fill="#7d8590" letter-spacing="0.6">LINES SHIPPED</text>
+
+    <text x="1050" y="352" text-anchor="middle" font-size="46" font-weight="700" fill="#3fb950">20×</text>
+    <text x="1050" y="382" text-anchor="middle" font-size="13" fill="#7d8590" letter-spacing="0.6">LATENCY GAIN</text>
+  </g>
+
+  <g stroke="#21262d" stroke-width="1">
+    <line x1="300" y1="306" x2="300" y2="400"/>
+    <line x1="600" y1="306" x2="600" y2="400"/>
+    <line x1="900" y1="306" x2="900" y2="400"/>
+  </g>
+</svg>
