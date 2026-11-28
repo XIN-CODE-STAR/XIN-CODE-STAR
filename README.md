@@ -1,12 +1,37 @@
 <h1 align="center">xin</h1>
 
-<p align="center"><em>Local-first desktop software · Tauri + Rust + computer vision</em></p>
+<p align="center"><em>I build the whole chain: the board, the firmware on it, the gateway behind it, the runtime that drives it, and the console you use to watch it happen.</em></p>
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a></p>
 
 ---
 
-I build software that runs on the machine in front of you. Three concerns keep showing up in my work: apps that keep your data on your own disk instead of someone else's bucket, vision pipelines that have to answer in single-digit milliseconds, and automation that stops at the line where it would start taking something that isn't mine.
+Most of my work sits where a physical device meets an agent. That means I end up writing the ESP32 firmware, the TLS client that phones home, the cloud gateway that transcribes the audio, the task scheduler that decides which machine runs the job, and the web console that shows whether any of it actually worked.
+
+Three things I keep optimizing for:
+
+- **Fail-closed by default.** A privileged action should be denied until something outside the agent approves it. Not a prompt asking the model to be careful.
+- **Latency you can measure.** "It feels fast" is not a result. 142 ms → 7 ms is.
+- **Evidence over claims.** Every firmware change I ship gets a dated record with the commit hash, the flash verification, and what the person holding the device confirmed on screen.
+
+## Flagship
+
+### [OpenPanda](https://github.com/Xustalis/OpenPanda) — second-largest contributor
+
+`Go` · `Preact` · `TypeScript` · `Python` · `SQLite` · 18 stars
+
+A self-hosted P2P mesh that dispatches work across agent CLIs and edge devices. **157 commits upstream**, second only to the project author's 1,260.
+
+What I own in it:
+
+| Area | What that meant |
+|---|---|
+| **Windows sandbox** | A native sandbox for agent-spawned processes, plus file writes that survive concurrent readers |
+| **Fail-closed consent** | Sandbox and permission checks that deny on ambiguity instead of falling through |
+| **Execution leases** | Runtime leases so a shared working tree has one owner, and a dead run reports why it died |
+| **Web console** | Verdict-first reporting, session rail, first-run tour, attachment picker |
+
+The 44 KB defence document behind this — 15 chapters tracing one request from intent classification through the task state machine to delivery — is mine as well.
 
 ## Selected work
 
@@ -16,9 +41,9 @@ I build software that runs on the machine in front of you. Three concerns keep s
 
 Chat, image generation, an infinite canvas and a prompt library in one desktop app, with every generated file landing in a managed local asset store rather than an opaque cache.
 
-- Hexagonal layout — `domain` / `application` / `ports` / `adapters` / `ipc` — so provider adapters and SQLite repositories can be swapped without touching the agent core
+- Hexagonal layout — `domain` / `application` / `ports` / `adapters` / `ipc` — so provider adapters and SQLite repositories swap without touching the agent core
 - Asset writes go **staging → SHA-256 verification → atomic commit**, with a quarantine path when verification fails
-- Long-running generations persist their state; a restart resumes the task instead of dropping it
+- Long generations persist their state; a restart resumes instead of dropping the task
 - The gate is real: `eslint --max-warnings 0`, `vue-tsc --noEmit`, Vitest, `cargo fmt --check`, `clippy -D warnings`
 
 94 commits · MIT
@@ -27,44 +52,56 @@ Chat, image generation, an infinite canvas and a prompt library in one desktop a
 
 `Python` · `OpenCV` · `dxcam` · `PyAutoGUI`
 
-A single-file Windows automation sample that finds a red packet on screen and opens it. The clicking is trivial; the latency budget is the actual problem.
-
 | | naive version | current |
 |---|---|---|
 | one scan | 142 ms | **7 ms** |
 | frame capture | `mss` screenshot | `dxcam` background grab, ~0.8 ms |
 | idle polling rate | ~7 loops/s | **~139 loops/s** |
 
-- Two-stage coarse-to-fine match: a 1/3 downscale gate rejects empty frames before the full template match runs
-- Clicks are verified rather than fired and forgotten — the button is re-clicked until it disappears, because the client swallows clicks during the popup fade-in
-- Explicit state machine `IDLE → OPENING → CLICKING → OPENED`, with the per-stage latency breakdown printed for every capture, so a slow loop names its own bottleneck
+Two-stage coarse-to-fine match, clicks that are verified rather than fired and forgotten, and an explicit `IDLE → OPENING → CLICKING → OPENED` state machine that prints its own per-stage latency breakdown.
 
 ### [taobao](https://github.com/XIN-CODE-STAR/taobao) — a checkout assistant that refuses to go further
 
 `Python` · `Playwright`
 
-Reuses your existing local Chrome profile, waits for a target timestamp, submits the order — then stops on the payment page and hands control back to you.
+Reuses your local Chrome profile, waits for a target timestamp, submits the order — then stops on the payment page. No captcha, slider or SMS bypass; no stored credentials; no automatic payment. 2,536 lines.
 
-- No captcha, slider, SMS or login bypass. No stored credentials. No automatic payment
-- Two strategies: click the already-open confirm button, or refresh → select all → checkout → submit
-- Logs steps and timings only — never cookies, tokens or page screenshots
+## The rest of the stack
+
+Not everything worth showing has a public URL. These run in private repositories:
+
+| Layer | Project | Key facts |
+|---|---|---|
+| **Hardware** | FPC 5-key touch panel | KiCad board generated by a parametric Python script; Gerber exported, 13 DRC violations each argued as design intent rather than waived |
+| **Firmware** | ESP32-S3 voice console | 4,238 lines: ST7789 driver, dot-matrix font renderer, mic capture, haptic motor, TLS client with CA validation, chunked upload |
+| **Edge → cloud** | Voice gateway | Device → hotspot → HTTPS gateway → SenseVoice + VAD transcription → agent dispatch → result rendered back on the device screen |
+| **Agent runtime** | agentOS | 91k lines of Rust, Python and TypeScript. 217 tests, 5 ADRs, an identity-and-privilege architecture, and a session approval model where the agent never holds final authority |
+| **Shipped product** | crab (`crabhub.cn`) | 67k lines: Spring Boot API, WeChat mini program, Astro blog, Python vision service. systemd + nginx + PostgreSQL backup plan + pre-release test plan, and a software copyright filing |
+| **Tooling** | Local MCP servers | Seven stdio servers: Obsidian vault, live web search, camera capture, SQL, MongoDB, Redis, and WeChat automation wired to pgvector retrieval |
+| **Security** | Authorized assessment | Recon, port scan, DNS enumeration, credential-leak verification, exploit validation, then HSTS and hardening patches applied and re-tested |
 
 ## Stack
 
 | Area | What I reach for |
 |---|---|
 | Desktop | Tauri 2, Rust, Vue 3, React 19, TypeScript |
-| Backend | Spring Boot, Node.js, PostgreSQL, Redis |
-| Vision & automation | OpenCV, dxcam, PyAutoGUI, Playwright, PaddleOCR |
+| Backend | Spring Boot, Node.js, Go, Python, PostgreSQL, Redis, SQLite |
+| Embedded | ESP32-S3, PlatformIO, ST7789, I²S, TLS |
+| Vision & automation | OpenCV, dxcam, PyAutoGUI, Playwright, PaddleOCR, SenseVoice |
+| Hardware | KiCad, pcbnew scripting, parametric CAD, FPC and half-hole processes |
 | Infrastructure | Linux, systemd, nginx, Docker |
-| Hardware | KiCad, ESP32-S3, FPC |
+
+## How I work
+
+- **Design decisions get written down.** agentOS has five ADRs covering runtime, computer-use, model gateway, UI framework and the permission engine. Not because a template asked for them — because I forget why I chose things.
+- **Tests are the entry ticket.** 217 in agentOS, a full frontend and Rust gate in open-aigc, unit tests in the smaller Python tools.
+- **Physical changes get an acceptance record.** Twenty-plus dated entries in panda-hardware, each naming the commit, whether flash verification passed, what broke, and what the person using the device confirmed on screen.
 
 ## Currently
 
-- Making a self-hosted agent runtime trustworthy — every privileged action passes a security gate, and the agent never holds the final approval
-- Running a full-stack product on my own server: API, admin console, mini program, blog and a Python vision service behind one nginx, with PostgreSQL backup and pre-release test plans
-- Building a multimodal eldercare platform — camera streams, a digital-twin dashboard and a robot dog under one control plane
+- Tightening the boundary between an agent and the machine it runs on — sandbox escape surfaces, lease expiry, what a denied consent should look like in the transcript
+- Making the voice console survive a bad network: reconnect targets, hotspot drops, the white-screen failure that still has no confirmed root cause
 
 ## Elsewhere
 
-Following [OpenPanda](https://github.com/Xustalis/OpenPanda) — a self-hosted P2P mesh that dispatches work across agent CLIs and edge devices.
+The best way to judge any of this is to read the code. If a private repository matters to you, ask and I will walk you through it.
