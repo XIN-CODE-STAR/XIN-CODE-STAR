@@ -16,24 +16,25 @@ Perception, decision and action closed on a physical device. Not a simulation, n
 |---|---|
 | **Sense** | I²S microphone capture · VAD segmentation · SenseVoice ASR |
 | **Decide** | Intent classification → agent dispatch → persistent task state machine |
-| **Act** | Haptic actuator with distinct confirm / failure rhythms · ST7789 result rendering |
+| **Act** | Haptic actuator with distinct confirm / failure rhythms · on-device LCD result rendering |
 | **Report** | Device → hotspot → HTTPS gateway → agent → result back on screen |
 
-Firmware: **4,238 lines** — ST7789 driver, dot-matrix CJK font renderer, TLS client with CA validation, chunked upload, PSRAM-backed 20-second audio buffer.
+Firmware: **4,238 lines** — display driver, dot-matrix CJK font renderer, TLS client with CA validation, chunked upload, external-memory-backed 20-second audio buffer.
 
 Verification: **20+ dated acceptance records**, each naming the commit hash, whether flash verification passed, what broke, and what the person holding the device confirmed on screen.
 
 ## 02 — Embedded & MCU
 
-`ESP32-S3` · `PlatformIO` · `Arduino` · `FreeRTOS` · `C/C++`
+`MCU / SoC` · `C/C++` · `RTOS` · `bare metal` · `HAL`
 
 | Area | Detail |
 |---|---|
-| Target | ESP32-S3, 16 MB flash / 8 MB PSRAM, dual-core, native USB |
-| Peripherals | ST7789 over SPI · I²S digital mic · GPIO haptic driver · UART · I²C sensor bus |
-| Comms | CA-pinned TLS, chunked multipart upload, hotspot reconnect with backoff |
-| Diagnostics | On-board voltage probe firmware, serial trace capture, brownout and white-screen isolation |
-| Tooling | Parametric font bitmap generator, dual-config build matrix, offline UI preview harness |
+| Platform | Multi-core MCU / SoC with external flash and PSRAM, native USB, real-time constraints |
+| Drivers | Register-level through HAL: SPI display, I²S digital microphone, GPIO actuators, UART, I²C sensor bus |
+| Comms | CA-pinned TLS, chunked multipart upload, backoff reconnect, custom framed serial protocol |
+| Real-time | Task priority partitioning, double-buffered audio queues, interrupt and DMA coordination |
+| Reliability | Watchdog, power-loss recovery, layer-by-layer isolation of blank-screen and display-corruption faults |
+| Tooling | Parametric font bitmap generation, dual-config build matrix, offline UI preview harness |
 
 ## 03 — Hardware
 
@@ -91,7 +92,7 @@ Verification: **20+ dated acceptance records**, each naming the commit hash, whe
 | wechat-red-packet-cv-helper | Vision | 142→7 ms | public |
 | agentOS | Runtime / OS | 91,626 lines | private |
 | crab | Full-stack product | 67k lines | private |
-| ESP32-S3 voice console | Firmware | 4,238 lines | private |
+| Embodied voice terminal | Firmware | 4,238 lines | private |
 | FPC touch panel | Hardware | Gerber ready | private |
 | MCP servers | Tooling | 7 servers | private |
 
