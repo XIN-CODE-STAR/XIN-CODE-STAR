@@ -1,8 +1,23 @@
-<h1 align="center">xin</h1>
+<div align="center">
 
-<p align="center"><em>Agent 运行时 · 桌面软件 · 计算机视觉 · 嵌入式系统</em></p>
+<img src="assets/banner.svg" width="100%" alt="xin — Agent 运行时、桌面软件、计算机视觉、嵌入式系统" />
 
-<p align="center"><a href="README.md">English</a></p>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=900&color=58A6FF&center=true&vCenter=true&width=660&height=36&lines=Agent+runtime+engineering;Tauri+%2F+Rust+%2F+Vue+desktop+apps;Computer+vision+at+millisecond+latency;Embedded+and+embodied+systems" alt="Focus areas" />
+
+<img src="https://skillicons.dev/icons?i=rust,go,ts,vue,react,python,java,postgres,redis,docker,linux,git&theme=dark" alt="Stack" />
+
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>157</h3><sub>上游提交</sub></td>
+    <td align="center" width="25%"><h3>#2</h3><sub>贡献者排名</sub></td>
+    <td align="center" width="25%"><h3>114k</h3><sub>交付代码行</sub></td>
+    <td align="center" width="25%"><h3>20×</h3><sub>延迟优化</sub></td>
+  </tr>
+</table>
+
+<a href="README.md">English</a>
+
+</div>
 
 ---
 
@@ -10,7 +25,9 @@
 
 ### [OpenPanda](https://github.com/Xustalis/OpenPanda) — 第二贡献者
 
-`Go` · `Preact` · `TypeScript` · `Python` · `SQLite` · 18 stars
+`Go` · `Preact` · `TypeScript` · `Python` · `SQLite`
+
+<img src="https://img.shields.io/github/stars/Xustalis/OpenPanda?style=flat-square&label=stars&color=58a6ff" alt="stars" /> <img src="https://img.shields.io/badge/commits-157-3fb950?style=flat-square" alt="157 commits" /> <img src="https://img.shields.io/badge/rank-2nd%20of%206-8957e5?style=flat-square" alt="rank" />
 
 自托管的 P2P 网格，把任务派发给已有的 Agent CLI 和边缘设备。**上游 157 次提交**，仅次于项目作者的 1,260 次。
 
@@ -21,17 +38,18 @@
 | **执行租约** | 运行时租约保证共享工作树只有一个属主；运行死掉时自己报告原因 |
 | **Web 控制台** | 以验收结论为先的报告、会话轨、首次运行引导、附件选择器 |
 
-配套那份 44 KB 的答辩技术文档也是我写的——15 章，从意图分类一路追到任务状态机，再到最终交付。
+另写有配套的 44 KB 技术答辩文档——15 章，从意图分类一路追到任务状态机，再到最终交付。
 
 ## 02 — 桌面软件
 
 ### [open-aigc](https://github.com/XIN-CODE-STAR/open-aigc) — 本地优先的 AI 创作工作台
 
-`Tauri 2` · `Rust` · `Vue 3` · `TypeScript` · `SQLite` · 94 次提交 · MIT
+`Tauri 2` · `Rust` · `Vue 3` · `TypeScript` · `SQLite`
 
-把 Agent 对话、图片生成、无限画布和提示词库放进同一个桌面应用，所有生成结果落进受管的本地资产库，而不是一个说不清位置的缓存目录。
+<img src="https://img.shields.io/github/stars/XIN-CODE-STAR/open-aigc?style=flat-square&label=stars&color=58a6ff" alt="stars" /> <img src="https://img.shields.io/github/last-commit/XIN-CODE-STAR/open-aigc?style=flat-square&label=last%20commit" alt="last commit" /> <img src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square" alt="MIT" />
 
-- **114k 行** —— Rust 76k，Vue 38k
+**114k 行** —— Rust 76k，Vue 38k。把 Agent 对话、图片生成、无限画布和提示词库放进同一个桌面应用，所有生成结果落进受管的本地资产库，而不是一个说不清位置的缓存目录。
+
 - 六边形分层 —— `domain` / `application` / `ports` / `adapters` / `ipc`，换模型供给方或换存储实现时不用碰 Agent 核心
 - 资产写入走 **staging → SHA-256 校验 → 原子落库**，校验失败进隔离区，不污染主库
 - 长任务状态持久化，重启后继续执行而不是丢掉
@@ -42,6 +60,8 @@
 ### [wechat-red-packet-cv-helper](https://github.com/XIN-CODE-STAR/wechat-red-packet-cv-helper) — 快 20 倍的桌面视觉轮询
 
 `Python` · `OpenCV` · `dxcam` · `PyAutoGUI`
+
+<img src="https://img.shields.io/badge/scan-142ms%20%E2%86%92%207ms-3fb950?style=flat-square" alt="142 to 7 ms" /> <img src="https://img.shields.io/badge/polling-139%20loops%2Fs-58a6ff?style=flat-square" alt="polling rate" /> <img src="https://img.shields.io/github/last-commit/XIN-CODE-STAR/wechat-red-packet-cv-helper?style=flat-square&label=last%20commit" alt="last commit" />
 
 | | 最初版本 | 现在 |
 |---|---|---|
@@ -86,3 +106,9 @@
 
 - 收紧 Agent 与宿主机器之间的边界：沙箱逃逸面、租约过期、一次被拒绝的授权在对话记录里应该长什么样
 - 把同一套运行时延伸到嵌入式设备上——那里网络不可靠，失败是物理的
+
+<div align="center">
+
+<img src="https://komarev.com/ghpvc/?username=XIN-CODE-STAR&style=flat-square&color=58a6ff&label=profile+views" alt="profile views" />
+
+</div>
