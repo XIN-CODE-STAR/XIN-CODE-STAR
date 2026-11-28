@@ -82,16 +82,9 @@ Two-stage coarse-to-fine matching — a 1/3-downscale gate rejects empty frames 
 
 ## 05 — Embodied AI
 
-Perception, decision and action closed on a physical device — not a simulation.
+<img src="assets/loop.svg" width="100%" alt="Embodied AI loop: sense, decide, act, report — closed on real hardware" />
 
-| Loop stage | Implementation |
-|---|---|
-| **Sense** | Audio capture → VAD segmentation → speech recognition |
-| **Decide** | Intent classification → agent dispatch → persistent task state machine |
-| **Act** | Haptic actuator with distinct confirm and failure rhythms; on-device screen rendering |
-| **Report** | Device → network → HTTPS gateway → agent → result back on the screen |
-
-The hard part is not the model call. It is making the loop survive a dropped hotspot, a power loss mid-task, and a display that fails without telling you why.
+Perception, decision and action closed on a physical device — not a simulation. The hard part is not the model call. It is making the loop survive a dropped hotspot, a power loss mid-task, and a display that fails without telling you why.
 
 ## Engineering baseline
 
