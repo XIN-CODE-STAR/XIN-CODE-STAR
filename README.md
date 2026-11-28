@@ -1,19 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="xin — agent runtimes, desktop software, computer vision, embedded systems" />
+<img src="assets/hero.svg" width="100%" alt="xin — agent runtimes, desktop software, computer vision, embedded systems. 157 commits upstream, rank 2, 114k lines shipped, 20x latency gain." />
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=900&color=58A6FF&center=true&vCenter=true&width=660&height=36&lines=Agent+runtime+engineering;Tauri+%2F+Rust+%2F+Vue+desktop+apps;Computer+vision+at+millisecond+latency;Embedded+and+embodied+systems" alt="Focus areas" />
 
 <img src="https://skillicons.dev/icons?i=rust,go,ts,vue,react,python,java,postgres,redis,docker,linux,git&theme=dark" alt="Stack" />
-
-<table>
-  <tr>
-    <td align="center" width="25%"><h3>157</h3><sub>commits upstream</sub></td>
-    <td align="center" width="25%"><h3>#2</h3><sub>contributor rank</sub></td>
-    <td align="center" width="25%"><h3>114k</h3><sub>lines shipped</sub></td>
-    <td align="center" width="25%"><h3>20×</h3><sub>latency gain</sub></td>
-  </tr>
-</table>
 
 <a href="README.zh-CN.md">简体中文</a>
 
