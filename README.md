@@ -1,8 +1,23 @@
-<h1 align="center">xin</h1>
+<div align="center">
 
-<p align="center"><em>Agent runtimes · Desktop software · Vision · Embedded systems</em></p>
+<img src="assets/banner.svg" width="100%" alt="xin — agent runtimes, desktop software, computer vision, embedded systems" />
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a></p>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=900&color=58A6FF&center=true&vCenter=true&width=660&height=36&lines=Agent+runtime+engineering;Tauri+%2F+Rust+%2F+Vue+desktop+apps;Computer+vision+at+millisecond+latency;Embedded+and+embodied+systems" alt="Focus areas" />
+
+<img src="https://skillicons.dev/icons?i=rust,go,ts,vue,react,python,java,postgres,redis,docker,linux,git&theme=dark" alt="Stack" />
+
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>157</h3><sub>commits upstream</sub></td>
+    <td align="center" width="25%"><h3>#2</h3><sub>contributor rank</sub></td>
+    <td align="center" width="25%"><h3>114k</h3><sub>lines shipped</sub></td>
+    <td align="center" width="25%"><h3>20×</h3><sub>latency gain</sub></td>
+  </tr>
+</table>
+
+<a href="README.zh-CN.md">简体中文</a>
+
+</div>
 
 ---
 
@@ -10,9 +25,11 @@
 
 ### [OpenPanda](https://github.com/Xustalis/OpenPanda) — second-largest contributor
 
-`Go` · `Preact` · `TypeScript` · `Python` · `SQLite` · 18 stars
+`Go` · `Preact` · `TypeScript` · `Python` · `SQLite`
 
-A self-hosted P2P mesh that dispatches work across agent CLIs and edge devices. **157 commits upstream**, behind only the project author's 1,260.
+<img src="https://img.shields.io/github/stars/Xustalis/OpenPanda?style=flat-square&label=stars&color=58a6ff" alt="stars" /> <img src="https://img.shields.io/badge/commits-157-3fb950?style=flat-square" alt="157 commits" /> <img src="https://img.shields.io/badge/rank-2nd%20of%206-8957e5?style=flat-square" alt="rank" />
+
+A self-hosted P2P mesh that dispatches work across agent CLIs and edge devices. **157 commits upstream** — second only to the project author's 1,260.
 
 | Module | Contribution |
 |---|---|
@@ -21,17 +38,18 @@ A self-hosted P2P mesh that dispatches work across agent CLIs and edge devices. 
 | **Execution leases** | Runtime leases enforcing a single owner per shared working tree; dead runs report their own cause |
 | **Web console** | Verdict-first reporting, session rail, first-run tour, attachment picker |
 
-The 44 KB defence document behind this — 15 chapters tracing one request from intent classification through the task state machine to delivery — is mine as well.
+Also authored the 44 KB technical defence document behind it — 15 chapters tracing a single request from intent classification through the task state machine to delivery.
 
 ## 02 — Desktop Software
 
 ### [open-aigc](https://github.com/XIN-CODE-STAR/open-aigc) — local-first AI creation workbench
 
-`Tauri 2` · `Rust` · `Vue 3` · `TypeScript` · `SQLite` · 94 commits · MIT
+`Tauri 2` · `Rust` · `Vue 3` · `TypeScript` · `SQLite`
 
-Chat, image generation, an infinite canvas and a prompt library in one desktop app, with every generated file landing in a managed local asset store rather than an opaque cache.
+<img src="https://img.shields.io/github/stars/XIN-CODE-STAR/open-aigc?style=flat-square&label=stars&color=58a6ff" alt="stars" /> <img src="https://img.shields.io/github/last-commit/XIN-CODE-STAR/open-aigc?style=flat-square&label=last%20commit" alt="last commit" /> <img src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square" alt="MIT" />
 
-- **114k lines** — 76k Rust, 38k Vue
+**114k lines** — 76k Rust, 38k Vue. Chat, image generation, an infinite canvas and a prompt library in one desktop app, with every generated file landing in a managed local asset store instead of an opaque cache.
+
 - Hexagonal layout — `domain` / `application` / `ports` / `adapters` / `ipc` — so provider adapters and SQLite repositories swap without touching the agent core
 - Asset writes go **staging → SHA-256 verification → atomic commit**, with a quarantine path when verification fails
 - Long-running generations persist their state; a restart resumes instead of dropping the task
@@ -42,6 +60,8 @@ Chat, image generation, an infinite canvas and a prompt library in one desktop a
 ### [wechat-red-packet-cv-helper](https://github.com/XIN-CODE-STAR/wechat-red-packet-cv-helper) — a 20× faster desktop vision loop
 
 `Python` · `OpenCV` · `dxcam` · `PyAutoGUI`
+
+<img src="https://img.shields.io/badge/scan-142ms%20%E2%86%92%207ms-3fb950?style=flat-square" alt="142 to 7 ms" /> <img src="https://img.shields.io/badge/polling-139%20loops%2Fs-58a6ff?style=flat-square" alt="polling rate" /> <img src="https://img.shields.io/github/last-commit/XIN-CODE-STAR/wechat-red-packet-cv-helper?style=flat-square&label=last%20commit" alt="last commit" />
 
 | | naive version | current |
 |---|---|---|
@@ -86,3 +106,9 @@ The hard part is not the model call. It is making the loop survive a dropped hot
 
 - Hardening the agent-to-machine boundary: sandbox escape surfaces, lease expiry, how a denied consent should read in the transcript
 - Extending the same runtime down to embedded devices, where the network is unreliable and the failure mode is physical
+
+<div align="center">
+
+<img src="https://komarev.com/ghpvc/?username=XIN-CODE-STAR&style=flat-square&color=58a6ff&label=profile+views" alt="profile views" />
+
+</div>
