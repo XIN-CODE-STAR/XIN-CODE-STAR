@@ -2,9 +2,15 @@
 
 <img src="assets/hero.svg" width="100%" alt="xin — Agent 运行时、桌面软件、计算机视觉、嵌入式系统。上游提交 157、贡献者排名第 2、交付代码 114k 行、延迟优化 20 倍。" />
 
+<br/>
+
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=900&color=58A6FF&center=true&vCenter=true&width=660&height=36&lines=Agent+runtime+engineering;Tauri+%2F+Rust+%2F+Vue+desktop+apps;Computer+vision+at+millisecond+latency;Embedded+and+embodied+systems" alt="Focus areas" />
 
+<br/>
+
 <img src="https://skillicons.dev/icons?i=rust,go,ts,vue,react,python,java,postgres,redis,docker,linux,git&theme=dark" alt="Stack" />
+
+<br/>
 
 <a href="README.md">English</a>
 
